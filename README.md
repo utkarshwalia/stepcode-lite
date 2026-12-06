@@ -53,7 +53,7 @@ Try the full loop in the prototype:
 
 ## Prompt engineering in the platform
 
-ScholarAI runs offline in this prototype (retrieval over a small knowledge base and rubric-based grading), but each feature shows the exact prompt a production deployment would send to the model. See [`docs/PROMPTS.md`](docs/PROMPTS.md).
+ScholarAI runs offline in this prototype (retrieval over a small knowledge base and rubric-based grading), but each feature shows the exact prompt a production deployment would send to the model. See [`docs/PROMPTS.md`](docs/PROMPTS.md), the [prompt iteration log](docs/PROMPT_ITERATION_LOG.md) (4 versions) and the [test table](docs/TEST_TABLE.md) (22 test inputs, run with `node tests/run.js tests/results.json`). Milestone 2 report: [`docs/StepCode_Milestone2.pdf`](docs/StepCode_Milestone2.pdf).
 
 ## Run it
 
