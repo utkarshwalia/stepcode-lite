@@ -126,7 +126,7 @@ V['s-projects'] = () => {
         <p class="muted small">${e(p.repo)} · ${e(p.skill)} · submitted ${SC.niceDate(p.date)}</p><p>${e(p.desc)}</p>
         ${p.status === 'Verified' ? `<p class="small"><b>${p.score}/100</b> from ${e(p.by)}${p.note ? ': “' + e(p.note) + '”' : ''}</p>` : ''}
         ${p.status === 'Changes requested' ? `<p class="small badt">${e(p.by)}: “${e(p.note)}”</p><button class="btn small" data-act="resubmit" data-id="${p.id}">Resubmit</button>` : ''}
-        ${p.status === 'Submitted' ? '<p class="small muted">Waiting for faculty review. Switch to the University portal to verify it.</p>' : ''}</article>`).join('')}
+        ${p.status === 'Submitted' ? `<p class="small muted">Waiting for review by ${e(st.mentor)}.</p>` : ''}</article>`).join('')}
     </div>
     <form class="panel sticky" data-form="project"><h2>Submit a project</h2>
       <label for="pj-t">Title</label><input id="pj-t" name="t" required value="${e(pf.t || '')}" placeholder="e.g. Crop disease classifier">
@@ -151,7 +151,7 @@ V['s-scholar'] = () => `<section class="band"><div class="wrap split">
     <div class="chat" id="chat">${chat.map(m => `<div class="msg ${m.who}">${e(m.t)}</div>`).join('')}</div>
     <div class="chips">${['What should I do next?', 'Explain overfitting', 'Mock interview', 'I want to become a cloud engineer'].map(s => `<button type="button" class="chip" data-act="say" data-t="${e(s)}">${e(s)}</button>`).join('')}</div>
     <form class="row" data-form="chat"><label class="sr" for="chat-in">Message</label><input id="chat-in" autocomplete="off" placeholder="${mock ? 'Type your answer…' : 'Ask ScholarAI…'}"><button class="btn">Send</button></form>
-    <p class="muted small">Prototype: answers come from an offline knowledge base and rubric so the demo runs without a model.</p></div>
+    <p class="muted small">Demo mode: ScholarAI answers from StepCode study notes and an interview rubric.</p></div>
   <aside class="panel sticky"><h2>Prompt behind the last reply</h2><pre class="prompt">${e(lastPrompt)}</pre></aside>
 </div></section>`;
 function scholar(text) {

@@ -3,40 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="StepCode is an AI-assisted employability platform connecting students, universities and companies through one verified skill record.">
 <title>StepCode</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="#home" aria-label="StepCode home">
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="18" width="8" height="9" rx="2" fill="currentColor"/><rect x="10" y="10" width="8" height="17" rx="2" fill="var(--blue)"/><rect x="19" y="2" width="8" height="25" rx="2" fill="currentColor"/></svg>
-      <span>StepCode</span>
-    </a>
-    <nav class="portals" id="portals" aria-label="Portals"></nav>
-    <button class="btn ghost small reset" data-act="reset" type="button">Reset demo</button>
-  </div>
-  <nav class="subnav scroll" id="subnav" aria-label="Section" hidden></nav>
-</header>
-
-<main id="view"><p class="band">Loading StepCode…</p></main>
-
-<footer class="band foot"><div class="wrap">
-  <p><b>StepCode</b> prototype: an AI-assisted employability platform connecting students, universities and companies through one skill record.</p>
-  <p class="small">All people, colleges and companies shown are sample data. Data is kept in this browser only; use Reset demo to start over.</p>
-</div></footer>
-
+<div id="root"><p style="padding:24px">Loading StepCode…</p></div>
 <dialog id="dlg" aria-label="Student profile"><button class="btn ghost small" id="dlg-close" type="button">Close</button><div id="dlg-body"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-
 <script src="js/data.js"></script>
 <script src="js/store.js"></script>
 <script src="js/scholar.js"></script>
 <script src="js/student.js"></script>
 <script src="js/university.js"></script>
 <script src="js/company.js"></script>
+<script src="js/landing.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

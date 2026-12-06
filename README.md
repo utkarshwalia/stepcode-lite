@@ -6,15 +6,21 @@ An AI-assisted employability platform that tracks what each CS/IT student can ac
 
 This repository is a working prototype of the whole platform for an academic Prompt Engineering submission. It is plain HTML, CSS and JavaScript with no build step, no backend and no API key, so anyone can open it. All people, colleges and companies in it are sample data.
 
+## What's in the app
+
+- **Landing page:** the problem, how StepCode works, what each side gets, validation, pricing, comparison and roadmap.
+- **Sign in:** demo accounts for a student, a faculty mentor and a recruiter (pick any sample company).
+- **Three portals** in an app layout with sidebar navigation, all reading and writing one shared skill record.
+
 ## The idea: one skill record
 
 Every student has one skill record: roadmap progress, StackPractice answers, faculty-verified projects, skill test and mock interviews. All three portals read and write that same record, so a student's work reaches a recruiter without being retyped into a resume.
 
 Try the full loop in the prototype:
 
-1. **Student portal:** submit a project as Ananya Rao.
-2. **University portal → Verify projects:** score it as faculty. Her readiness score rises and she gets a notification.
-3. **Company portal → AI Skill Match:** her new evidence changes how she ranks. Move a candidate to Hired and see the 4.33% fee.
+1. **Sign in as the student** and submit a project as Ananya Rao.
+2. **Switch account to University → Verify projects:** score it as faculty. Her readiness score rises and she gets a notification.
+3. **Switch account to Company → AI Skill Match:** her new evidence changes how she ranks. Move a candidate to Hired and see the 4.33% fee.
 
 ## Features
 
@@ -57,20 +63,22 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8080
 ```
 
-Data is kept in the browser's localStorage. Use **Reset demo** in the header to start over.
+Data is kept in the browser's localStorage. Use **Reset demo data** in the app sidebar to start over.
 
 ## Project layout
 
 ```
-index.html          shell: header, portal switch, profile dialog
-css/app.css         styles (light and dark)
+index.html          entry point and profile dialog
+css/app.css         product UI styles (light and dark)
+css/site.css        landing page, sign-in and app shell styles
 js/data.js          specialisations, StackMaps modules, StackPractice, skill test, ScholarAI knowledge base, sample companies
 js/store.js         the shared skill record: seed data, readiness score, alerts, AI Skill Match, pipeline
 js/scholar.js       ScholarAI prompts and offline engine (doubts, mock interviews, roadmap rebuild, Train-to-Hire)
 js/student.js       student portal
 js/university.js    university portal
 js/company.js       company portal
-js/app.js           home page, routing, events
+js/landing.js       landing page and sign-in
+js/app.js           app shell (sidebar), routing, events
 docs/PROMPTS.md     prompt designs explained
 ```
 

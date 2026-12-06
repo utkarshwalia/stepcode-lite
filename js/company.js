@@ -11,13 +11,13 @@ SC.ons['co'] = el => { SC.state.company = el.value; sel = null; };
 
 V['c-match'] = () => {
   const posts = myPosts();
-  if (!posts.length) return `<section class="band"><div class="wrap">${head()}<h1>No roles yet</h1><p class="lead">Post a role to get an AI shortlist.</p><a class="btn" href="#c-roles">Post a role</a></div></section>`;
+  if (!posts.length) return `<section class="band"><div class="wrap"><h1>No roles yet</h1><p class="lead">Post a role to get an AI shortlist.</p><a class="btn" href="#c-roles">Post a role</a></div></section>`;
   const post = posts.find(p => p.id === sel) || posts[0]; sel = post.id;
   const pool = SC.state.students.filter(s => s.spec === post.spec).map(s => ({ s, m: SC.match(s, post), r: SC.readiness(s), st: SC.stage(post.id, s.id) || 'Recommended' })).sort((a, b) => b.m - a.m);
   const list = showAll ? pool : pool.filter(x => x.r >= post.min || x.st !== 'Recommended');
   const hired = pool.filter(x => x.st === 'Hired').length;
   const count = st => pool.filter(x => x.st === st && (st !== 'Recommended' || x.r >= post.min)).length;
-  return `<section class="band"><div class="wrap">${head()}
+  return `<section class="band"><div class="wrap">
     <div class="row-between top-row"><div><h1>${list.filter(x => x.r >= post.min).length} candidates are ready for ${e(post.title)}</h1>
       <p class="lead">AI Skill Match ranks ${pool.length} students in the ${SC.specs[post.spec].short} pool by evidence: readiness, required skills and faculty-verified projects. No resumes to screen.</p></div>
       <label>Role <select data-on="sel">${posts.map(p => `<option value="${p.id}" ${p.id === post.id ? 'selected' : ''}>${e(p.title)}</option>`).join('')}</select></label></div>
@@ -41,7 +41,7 @@ SC.ons.stage = el => { SC.setStage(sel, el.dataset.sid, el.value); SC.toast(`${S
 V['c-roles'] = () => {
   const posts = myPosts();
   const hires = SC.state.posts.flatMap(p => Object.entries(SC.state.pipeline[p.id] || {}).filter(([, s]) => s === 'Hired').map(([sid]) => ({ p, s: SC.byId(sid) }))).filter(h => h.p.company === SC.state.company);
-  return `<section class="band"><div class="wrap">${head()}<div class="split">
+  return `<section class="band"><div class="wrap"><div class="split">
     <div><h1>Roles</h1><p class="lead">Describe the skill profile you need. StepCode matches it to students tracked as ready.</p>
       ${posts.map(p => { const pool = SC.state.students.filter(s => s.spec === p.spec && SC.readiness(s) >= p.min).length;
         return `<article class="card"><div class="row-between"><span class="tag">${p.type}</span><small class="muted">${p.openings} opening${p.openings > 1 ? 's' : ''}</small></div><h3>${e(p.title)}</h3>
@@ -69,7 +69,7 @@ SC.forms.role = f => {
   SC.state.posts.push(p); sel = p.id; SC.toast('Role posted: shortlist ready'); location.hash = 'c-match';
 };
 
-V['c-train'] = () => `<section class="band"><div class="wrap">${head()}<div class="split">
+V['c-train'] = () => `<section class="band"><div class="wrap"><div class="split">
   <div><h1>Train-to-Hire</h1><p class="lead">Specify your stack. ScholarAI builds a targeted pathway from StepCode modules, ending in a sandbox task; students who pass move straight to interviews.</p>
     <form class="panel" data-form="train"><label for="t-stack">Your stack</label><input id="t-stack" name="stack" value="${e(plan?.stack || 'AWS, Terraform, Docker, Python')}">
       <div class="grid2 tight"><div><label for="t-w">Weeks</label><input id="t-w" name="weeks" type="number" min="4" max="16" value="${plan?.weeks || 8}"></div><div><label for="t-n">Cohort size</label><input id="t-n" name="size" type="number" min="5" value="${plan?.size || 20}"></div></div>
