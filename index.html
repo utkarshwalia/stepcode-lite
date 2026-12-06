@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StepCode Lite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#route" aria-label="StepCode Lite home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="20" width="8" height="8" rx="2" fill="currentColor"/><rect x="11" y="12" width="8" height="16" rx="2" fill="var(--green)"/><rect x="20" y="3" width="8" height="25" rx="2" fill="currentColor"/></svg>
+    <span>StepCode <b>Lite</b></span>
+  </a>
+  <nav class="scroll" id="nav">
+    <a href="#route">My route</a>
+    <a href="#skill-check">Skill check</a>
+    <a href="#prompt-studio">Prompt studio</a>
+    <a href="#mentor">Mentor</a>
+    <a href="#resume-lab">Resume lab</a>
+  </nav>
+</header>
+
+<main id="app">
+  <!-- ROUTE -->
+  <section class="view" id="v-route">
+    <div class="band hero">
+      <div class="hero-text">
+        <h1 id="route-title">Your route to Backend Developer</h1>
+        <p class="lead" id="route-sub">Eight stations, about 12 weeks at 8 hours a week. Tick a station when its proof-of-work is done.</p>
+        <div class="stats" id="route-stats"></div>
+      </div>
+      <div class="fig route-fig"><svg id="route-svg" role="img" aria-label="Progress along your learning route"></svg></div>
+    </div>
+    <div class="band">
+      <div class="route-head">
+        <h2>Stations</h2>
+        <label class="inline" for="hours">Hours a week
+          <input type="range" id="hours" min="3" max="20" value="8">
+          <output id="hours-out">8 h</output>
+        </label>
+      </div>
+      <ol class="stations" id="stations"></ol>
+    </div>
+  </section>
+
+  <!-- SKILL CHECK -->
+  <section class="view" id="v-skill-check" hidden>
+    <div class="band split">
+      <div>
+        <h1>Skill check</h1>
+        <p class="lead">Eight quick questions. Your answers are scored against four tracks and the best match becomes your route.</p>
+        <form id="quiz" class="quiz"></form>
+      </div>
+      <aside class="panel sticky">
+        <h2>Track match</h2>
+        <div id="match" class="bars"></div>
+        <p class="muted" id="match-note">Answer a question to see the match move.</p>
+        <button class="btn" id="apply-track" type="button" disabled>Use this track</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PROMPT STUDIO -->
+  <section class="view" id="v-prompt-studio" hidden>
+    <div class="band split">
+      <div>
+        <h1>Prompt studio</h1>
+        <p class="lead">Build a study prompt from a proven technique, then check it against the six-part prompt checklist before you paste it into any AI tool.</p>
+        <form id="studio" class="form">
+          <label for="ps-task">What do you need</label>
+          <select id="ps-task"></select>
+          <label for="ps-tech">Technique</label>
+          <div class="chips" id="ps-tech" role="radiogroup"></div>
+          <p class="muted" id="ps-tech-help"></p>
+          <label for="ps-topic">Topic</label>
+          <input id="ps-topic" value="Database indexing">
+          <label for="ps-level">Your level</label>
+          <select id="ps-level"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select>
+          <label for="ps-extra">Extra context (optional)</label>
+          <textarea id="ps-extra" rows="3">I know basic SQL SELECT and JOIN. Preparing for a campus placement interview.</textarea>
+        </form>
+      </div>
+      <div class="sticky">
+        <div class="panel">
+          <div class="row-between"><h2>Engineered prompt</h2><button class="btn small" id="ps-copy" type="button">Copy</button></div>
+          <pre id="ps-out" class="prompt"></pre>
+        </div>
+        <div class="panel">
+          <div class="row-between"><h2>Prompt score</h2><strong class="score" id="ps-score">0</strong></div>
+          <ul class="checks" id="ps-checks"></ul>
+          <div class="row-between"><button class="btn ghost small" id="ps-save" type="button">Save to library</button><span class="muted" id="ps-saved"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="band alt">
+      <h2>Your prompt library</h2>
+      <div id="library" class="library"></div>
+    </div>
+  </section>
+
+  <!-- MENTOR -->
+  <section class="view" id="v-mentor" hidden>
+    <div class="band split">
+      <div class="chat-wrap">
+        <h1>Mentor</h1>
+        <p class="lead">Ask about your route, a concept or interviews. Every answer shows the exact prompt the mentor was built from.</p>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="suggest" id="suggest"></div>
+        <form id="chat-form" class="chat-form">
+          <label class="sr" for="chat-in">Message</label>
+          <input id="chat-in" placeholder="Ask the mentor…" autocomplete="off">
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <p class="muted small">Prototype: answers come from an offline knowledge base so the demo works without an API key.</p>
+      </div>
+      <aside class="panel sticky">
+        <div class="row-between"><h2>Prompt behind the last answer</h2></div>
+        <pre class="prompt" id="mentor-prompt">Send a message to see the assembled system prompt, context and user turn.</pre>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESUME LAB -->
+  <section class="view" id="v-resume-lab" hidden>
+    <div class="band split">
+      <div>
+        <h1>Resume lab</h1>
+        <p class="lead">Paste a project bullet. The lab checks it for an action verb, a result and a number, then drafts a stronger version.</p>
+        <label for="rb-in">Your bullet</label>
+        <textarea id="rb-in" rows="4">Worked on a website for college fest using React and did the backend also.</textarea>
+        <label for="rb-metric">A number you can claim (optional)</label>
+        <input id="rb-metric" value="1,200 registrations">
+        <div class="row-between gap"><button class="btn" id="rb-go" type="button">Improve bullet</button><button class="btn ghost" id="rb-reset" type="button">Reset</button></div>
+      </div>
+      <div class="sticky">
+        <div class="panel">
+          <h2>Checks</h2>
+          <ul class="checks" id="rb-checks"></ul>
+        </div>
+        <div class="panel">
+          <div class="row-between"><h2>Stronger draft</h2><button class="btn small" id="rb-copy" type="button">Copy</button></div>
+          <p class="draft" id="rb-out"></p>
+          <details><summary>Prompt used for this rewrite</summary><pre class="prompt" id="rb-prompt"></pre></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <p><b>StepCode Lite</b> is a prompt-engineering prototype of the StepCode idea. Sample data, no sign-in, progress is kept in this browser only.</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="js/data.js"></script>
+<script src="js/prompts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
