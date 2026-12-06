@@ -1,95 +1,169 @@
-// Sample content for the prototype. Everything here is illustrative.
+// Platform content: specialisations, StackMaps modules, StackPractice questions,
+// the onboarding skill test and ScholarAI's knowledge base. Sample content.
 window.SC = window.SC || {};
 
-SC.tracks = {
-  frontend: {
-    name: 'Frontend Developer',
-    stations: [
-      { t: 'HTML and accessible markup', h: 8, proof: 'Rebuild your college notice board page with semantic tags and a 100 Lighthouse accessibility score.' },
-      { t: 'CSS layout: flexbox and grid', h: 10, proof: 'A responsive timetable that works at 360px and 1440px.' },
-      { t: 'JavaScript fundamentals', h: 16, proof: '30 small exercises: arrays, closures, promises, DOM events.' },
-      { t: 'Git and GitHub workflow', h: 5, proof: 'Open a pull request with a review on a friend\'s repo.' },
-      { t: 'React components and state', h: 18, proof: 'A study-planner app with add, edit, delete and filters.' },
-      { t: 'Fetching data from APIs', h: 10, proof: 'Add a public weather or quotes API with loading and error states.' },
-      { t: 'Testing and performance', h: 10, proof: 'Five component tests and a page under 2 s on 3G throttling.' },
-      { t: 'Portfolio and deployment', h: 8, proof: 'Deploy two projects with READMEs and a short demo video.' }
+SC.specs = {
+  aiml: {
+    name: 'AI/ML Engineer', short: 'AI/ML',
+    skills: ['Python', 'Maths for ML', 'Classical ML', 'Deep learning', 'LLM apps'],
+    modules: [
+      { t: 'Python for data work', s: 0, lessons: ['Lists, dicts and comprehensions', 'NumPy arrays', 'pandas: load, clean, group'], project: 'Clean and analyse a public exam-results dataset' },
+      { t: 'Maths you actually need', s: 1, lessons: ['Vectors and matrices', 'Probability and distributions', 'Gradients in one picture'] },
+      { t: 'Supervised learning', s: 2, lessons: ['Regression vs classification', 'Train, validation and test splits', 'Metrics: accuracy, F1, RMSE'], project: 'Predict house prices and explain the top features' },
+      { t: 'Model evaluation and tuning', s: 2, lessons: ['Cross-validation', 'Overfitting and regularisation', 'Hyperparameter search'] },
+      { t: 'Neural networks', s: 3, lessons: ['Perceptron to MLP', 'CNNs for images', 'Training loops in PyTorch'], project: 'Image classifier for crop disease photos' },
+      { t: 'Building with LLMs', s: 4, lessons: ['Prompt design and few-shot', 'Retrieval-augmented generation', 'Evaluating LLM output'], project: 'A notes Q&A assistant with an eval set' }
     ]
   },
-  backend: {
-    name: 'Backend Developer',
-    stations: [
-      { t: 'Python or Java fundamentals', h: 14, proof: 'Solve 25 problems covering strings, maps and recursion.' },
-      { t: 'HTTP and REST design', h: 8, proof: 'Write the API spec for a library-issue system: 8 endpoints, status codes.' },
-      { t: 'SQL and database indexing', h: 12, proof: 'Design a schema for hostel allotment and explain two indexes.' },
-      { t: 'Build an API with a framework', h: 18, proof: 'FastAPI or Spring Boot CRUD service with validation.' },
-      { t: 'Auth: sessions and tokens', h: 8, proof: 'Add sign-up, login and role-based access to your API.' },
-      { t: 'Testing and logging', h: 10, proof: '80% test coverage on the service layer, structured logs.' },
-      { t: 'Docker and deployment', h: 10, proof: 'Containerise the API and deploy it with a managed database.' },
-      { t: 'System design basics', h: 12, proof: 'Explain caching, queues and scaling for a URL shortener.' }
-    ]
-  },
-  data: {
-    name: 'Data and ML Engineer',
-    stations: [
-      { t: 'Python for data', h: 10, proof: 'Clean a messy CSV of exam results with pandas.' },
-      { t: 'Statistics essentials', h: 12, proof: 'Explain mean vs median, variance and a p-value on your dataset.' },
-      { t: 'SQL for analysis', h: 10, proof: '15 queries with GROUP BY, window functions and joins.' },
-      { t: 'Visualisation and storytelling', h: 8, proof: 'A five-chart notebook answering one clear question.' },
-      { t: 'Classical machine learning', h: 18, proof: 'Train and compare three models with cross-validation.' },
-      { t: 'Prompting and LLM apps', h: 12, proof: 'A notes Q&A tool with a prompt you iterated on five times.' },
-      { t: 'Model evaluation', h: 8, proof: 'An eval set of 30 cases and a written error analysis.' },
-      { t: 'Capstone and write-up', h: 14, proof: 'A public project with a blog-style report.' }
+  cloud: {
+    name: 'Cloud Engineer', short: 'Cloud',
+    skills: ['Linux and networking', 'AWS core services', 'Serverless', 'Storage and databases', 'Cloud security'],
+    modules: [
+      { t: 'Linux and networking basics', s: 0, lessons: ['Shell and file system', 'IP, DNS and ports', 'SSH and keys'] },
+      { t: 'Compute and regions', s: 1, lessons: ['Regions and availability zones', 'EC2 instances', 'Load balancers and auto scaling'], project: 'Highly available web app across two zones' },
+      { t: 'Storage and databases', s: 3, lessons: ['Object storage with S3', 'Managed SQL with RDS', 'Choosing NoSQL'] },
+      { t: 'Serverless apps', s: 2, lessons: ['Functions and triggers', 'API gateway', 'Event-driven design'], project: 'Serverless image-resize pipeline' },
+      { t: 'Identity and security', s: 4, lessons: ['IAM and least privilege', 'Secrets and encryption', 'Security groups'] },
+      { t: 'Cost and architecture', s: 1, lessons: ['Well-architected pillars', 'Cost estimation', 'Backup and disaster recovery'], project: 'Architecture review of a college portal' }
     ]
   },
   devops: {
-    name: 'Cloud and DevOps Engineer',
-    stations: [
-      { t: 'Linux and the shell', h: 10, proof: 'Write five bash scripts that automate your lab chores.' },
-      { t: 'Networking basics', h: 8, proof: 'Explain DNS, TCP, ports and HTTPS with a packet capture.' },
-      { t: 'Git and branching', h: 5, proof: 'Run a feature-branch workflow with protected main.' },
-      { t: 'Docker containers', h: 12, proof: 'Containerise a two-service app with compose.' },
-      { t: 'CI/CD pipelines', h: 10, proof: 'GitHub Actions: lint, test and build on every push.' },
-      { t: 'Cloud fundamentals', h: 14, proof: 'Deploy a static site and an API on a free cloud tier.' },
-      { t: 'Infrastructure as code', h: 12, proof: 'Recreate your setup with Terraform from scratch.' },
-      { t: 'Monitoring and incidents', h: 8, proof: 'Add uptime checks and write one mock post-mortem.' }
+    name: 'DevOps Engineer', short: 'DevOps',
+    skills: ['Linux and shell', 'Git and CI/CD', 'Containers', 'Kubernetes', 'IaC and monitoring'],
+    modules: [
+      { t: 'Linux and shell scripting', s: 0, lessons: ['Processes and permissions', 'Bash scripting', 'cron and logs'] },
+      { t: 'Git and CI pipelines', s: 1, lessons: ['Branching workflows', 'GitHub Actions', 'Test and build stages'], project: 'CI pipeline that lints, tests and builds on every push' },
+      { t: 'Containers', s: 2, lessons: ['Dockerfiles', 'Images and layers', 'Compose for multi-service apps'], project: 'Containerise a two-service app' },
+      { t: 'Kubernetes', s: 3, lessons: ['Pods and deployments', 'Services and ingress', 'Config and secrets'] },
+      { t: 'Infrastructure as code', s: 4, lessons: ['Terraform basics', 'State and modules', 'Plan and apply safely'], project: 'Recreate a staging stack with Terraform' },
+      { t: 'Monitoring and incidents', s: 4, lessons: ['Metrics with Prometheus', 'Dashboards and alerts', 'Post-mortems'] }
+    ]
+  },
+  cyber: {
+    name: 'Cybersecurity Analyst', short: 'Cyber',
+    skills: ['Networking', 'Linux and scripting', 'Web security', 'Cryptography', 'SOC and response'],
+    modules: [
+      { t: 'Networks for defenders', s: 0, lessons: ['TCP/IP and ports', 'DNS and HTTP', 'Packet capture with Wireshark'] },
+      { t: 'Linux and scripting', s: 1, lessons: ['Permissions and users', 'Bash and Python for automation', 'Log files'] },
+      { t: 'Web application security', s: 2, lessons: ['OWASP Top 10', 'SQL injection and XSS', 'Secure authentication'], project: 'Find and fix flaws in a deliberately vulnerable app' },
+      { t: 'Cryptography essentials', s: 3, lessons: ['Hashing vs encryption', 'Public-key cryptography', 'TLS handshake'] },
+      { t: 'SOC operations', s: 4, lessons: ['SIEM and alerts', 'Threat intelligence', 'Triage playbooks'], project: 'Build a detection rule set for brute-force logins' },
+      { t: 'Incident response', s: 4, lessons: ['NIST response phases', 'Forensics basics', 'Writing an incident report'], project: 'Incident report from a sample breach log' }
+    ]
+  },
+  fullstack: {
+    name: 'Full Stack Developer', short: 'Full stack',
+    skills: ['HTML and CSS', 'JavaScript', 'React', 'Node and APIs', 'Databases'],
+    modules: [
+      { t: 'Semantic HTML and CSS layout', s: 0, lessons: ['Accessible markup', 'Flexbox and grid', 'Responsive design'] },
+      { t: 'JavaScript in depth', s: 1, lessons: ['Functions and closures', 'Promises and async/await', 'DOM and events'] },
+      { t: 'React applications', s: 2, lessons: ['Components and props', 'State and effects', 'Routing and forms'], project: 'Placement-prep tracker in React' },
+      { t: 'APIs with Node', s: 3, lessons: ['Express routing', 'Validation and errors', 'Auth with tokens'], project: 'REST API for a hostel-allotment system' },
+      { t: 'Databases', s: 4, lessons: ['Relational modelling', 'SQL joins and indexes', 'ORMs and migrations'] },
+      { t: 'Ship it', s: 3, lessons: ['Testing', 'Deployment', 'Performance and monitoring'], project: 'Deploy a full-stack app with a test suite' }
     ]
   }
 };
+SC.specOrder = ['aiml', 'cloud', 'devops', 'cyber', 'fullstack'];
 
-// Each option adds points to tracks: f=frontend b=backend d=data o=devops
-SC.quiz = [
-  { q: 'Which task sounds most fun on a Saturday?', o: [
-    ['Making a page look and feel great', { f: 3 }], ['Designing how data is stored and served', { b: 3 }],
-    ['Finding a pattern hidden in a spreadsheet', { d: 3 }], ['Automating something so it runs itself', { o: 3 }] ] },
-  { q: 'What does this return in JavaScript: typeof []', o: [
-    ['"array"', {}], ['"object"', { f: 2, b: 1 }], ['"list"', {}], ['undefined', {}] ] },
-  { q: 'A query on 1 million rows is slow. First thing you check?', o: [
-    ['Whether the filtered column has an index', { b: 3, d: 1 }], ['The server\'s CPU graph', { o: 2 }],
-    ['Rewrite it in another language', {}], ['Add more RAM', { o: 1 }] ] },
-  { q: 'Which subject did you enjoy most?', o: [
-    ['Probability and statistics', { d: 3 }], ['Computer networks', { o: 3 }],
-    ['DBMS', { b: 3 }], ['Human-computer interaction', { f: 3 }] ] },
-  { q: 'What is the median of 3, 9, 4, 1, 7?', o: [
-    ['4', { d: 3 }], ['4.8', {}], ['7', {}], ['9', {}] ] },
-  { q: 'Your app works locally but fails on the server. You…', o: [
-    ['Compare environment variables and versions', { o: 3, b: 1 }], ['Check the browser console', { f: 2 }],
-    ['Read the server logs', { b: 2, o: 1 }], ['Ask a friend', {}] ] },
-  { q: 'Pick a project to build next.', o: [
-    ['A placement-prep dashboard UI', { f: 3 }], ['An attendance API with roles', { b: 3 }],
-    ['A model predicting exam scores', { d: 3 }], ['A one-click deploy pipeline', { o: 3 }] ] },
-  { q: 'Which word describes you at hackathons?', o: [
-    ['The demo person', { f: 2 }], ['The architect', { b: 2 }], ['The analyst', { d: 2 }], ['The fixer', { o: 2 }] ] }
+// StackPractice: [question, options, correct index, skill index]
+SC.practice = {
+  aiml: [
+    ['What does len([1, [2, 3], 4]) return in Python?', ['4', '3', '2', 'Error'], 1, 0],
+    ['A model labels all 95 negatives right and misses all 5 positives. Its accuracy is…', ['5%', '50%', '95%', '100%'], 2, 1],
+    ['Training accuracy 99%, validation accuracy 70%. This most likely means…', ['Underfitting', 'Overfitting', 'Data leakage is impossible', 'The model is ideal'], 1, 2],
+    ['Which metric suits a regression model?', ['F1 score', 'RMSE', 'Recall', 'ROC-AUC'], 1, 2],
+    ['Most common activation in hidden layers of modern CNNs?', ['Sigmoid', 'Step', 'ReLU', 'Softmax'], 2, 3],
+    ['Giving an LLM a few worked examples inside the prompt is called…', ['Fine-tuning', 'Few-shot prompting', 'Quantisation', 'Distillation'], 1, 4]
+  ],
+  cloud: [
+    ['Default port for HTTPS?', ['80', '22', '443', '8080'], 2, 0],
+    ['Which AWS service is object storage?', ['EC2', 'S3', 'RDS', 'IAM'], 1, 1],
+    ['AWS Lambda is mainly billed by…', ['Number of servers', 'Requests and compute duration', 'Disk size', 'Flat monthly fee'], 1, 2],
+    ['Managed relational database on AWS?', ['DynamoDB', 'RDS', 'S3', 'CloudFront'], 1, 3],
+    ['Granting only the permissions a user needs is called…', ['Zero trust', 'Least privilege', 'Defence in depth', 'MFA'], 1, 4],
+    ['Spreading instances across availability zones mainly improves…', ['Cost', 'Availability', 'Latency to users', 'Compile speed'], 1, 1]
+  ],
+  devops: [
+    ['Which command lists running processes?', ['ls', 'ps', 'cd', 'pwd'], 1, 0],
+    ['Where do GitHub Actions workflows live?', ['/actions', '.github/workflows', '.ci/config', 'docker/'], 1, 1],
+    ['Which Dockerfile instruction sets the base image?', ['RUN', 'FROM', 'BASE', 'COPY'], 1, 2],
+    ['Smallest deployable unit in Kubernetes?', ['Node', 'Container', 'Pod', 'Service'], 2, 3],
+    ['Which Terraform command previews changes?', ['terraform init', 'terraform plan', 'terraform show', 'terraform fmt'], 1, 4],
+    ['Prometheus mainly stores…', ['Logs', 'Traces', 'Time-series metrics', 'Container images'], 2, 4]
+  ],
+  cyber: [
+    ['DNS mostly uses which port?', ['21', '53', '110', '443'], 1, 0],
+    ['File permission 755 gives the owner…', ['Read only', 'Read and write', 'Read, write and execute', 'Execute only'], 2, 1],
+    ['Typing \' OR 1=1 -- into a login box tests for…', ['XSS', 'CSRF', 'SQL injection', 'Clickjacking'], 2, 2],
+    ['The main defence against stored XSS is…', ['Output encoding', 'Longer passwords', 'A firewall', 'HTTPS'], 0, 2],
+    ['Which of these is a hash, not encryption?', ['AES-256', 'RSA', 'SHA-256', 'ChaCha20'], 2, 3],
+    ['First phase of the NIST incident response cycle?', ['Detection', 'Containment', 'Preparation', 'Recovery'], 2, 4]
+  ],
+  fullstack: [
+    ['Which CSS declaration creates a flex container?', ['position: flex', 'display: flex', 'flex: 1', 'float: flex'], 1, 0],
+    ['typeof null in JavaScript is…', ['"null"', '"undefined"', '"object"', '"number"'], 2, 1],
+    ['[1, 2, 3].map(x => x * 2) returns…', ['[2, 4, 6]', '6', '[1, 2, 3, 2]', 'undefined'], 0, 1],
+    ['React hook for side effects such as fetching data?', ['useState', 'useMemo', 'useEffect', 'useRef'], 2, 2],
+    ['HTTP status code for "resource created"?', ['200', '201', '204', '301'], 1, 3],
+    ['SQL clause that filters groups after GROUP BY?', ['WHERE', 'HAVING', 'ORDER BY', 'LIMIT'], 1, 4]
+  ]
+};
+
+// Onboarding: interests, then a short skill test that scores each specialisation.
+SC.interests = [
+  ['ai', 'AI and machine learning', { aiml: 3 }], ['data', 'Working with data', { aiml: 2, cloud: 1 }],
+  ['cloud', 'Cloud and servers', { cloud: 3, devops: 1 }], ['auto', 'Automating things', { devops: 3 }],
+  ['sec', 'Security and hacking', { cyber: 3 }], ['web', 'Building websites and apps', { fullstack: 3 }],
+  ['ui', 'Design and user experience', { fullstack: 2 }], ['net', 'Networks', { cyber: 1, cloud: 2 }]
+];
+SC.skillTest = [
+  ['What is 10 in binary?', ['1010', '1100', '1001', '0110'], 0, {}],
+  ['Fastest structure to look up a value by key?', ['Linked list', 'Hash map', 'Sorted array', 'Stack'], 1, {}],
+  ['Users in Europe find your site slow; users in India do not. What helps most?', ['A bigger database', 'A CDN or a nearer region', 'More RAM on your laptop', 'Shorter URLs'], 1, { cloud: 2 }],
+  ['A login form accepts \' OR 1=1 -- as a password. This is…', ['A UI bug', 'SQL injection', 'A slow query', 'Normal'], 1, { cyber: 2 }],
+  ['Predicting a house price from its size is which kind of problem?', ['Classification', 'Clustering', 'Regression', 'Sorting'], 2, { aiml: 2 }],
+  ['What makes an app run the same on every machine?', ['A container image', 'A bigger CPU', 'A README', 'A VPN'], 0, { devops: 2 }],
+  ['Which language runs natively in the browser?', ['Python', 'Java', 'JavaScript', 'C++'], 2, { fullstack: 2 }],
+  ['A query on a million rows is slow. First check?', ['An index on the filtered column', 'Buy a new laptop', 'Rewrite in another language', 'Delete old rows'], 0, { fullstack: 1, cloud: 1 }]
 ];
 
-// Offline knowledge base the mentor answers from (keyword-matched, see prompts.js)
+// ScholarAI doubt answers (offline retrieval). k = keywords.
 SC.kb = [
-  { k: ['index', 'indexing', 'b-tree', 'btree'], a: 'An index is a sorted lookup structure (usually a B-tree) the database keeps beside a table, so a WHERE or JOIN on that column can jump to matching rows instead of scanning every row.\n\nThink of it like the index at the back of a textbook.\n\nTrade-off: faster reads, slower writes and more storage. Index columns you filter or join on often; skip tiny tables and low-variety columns like a yes/no flag.\n\nCheck yourself: why would an index on "gender" rarely help?' },
-  { k: ['rest', 'api', 'endpoint', 'http'], a: 'REST treats everything as a resource with a URL, and uses HTTP verbs for actions: GET to read, POST to create, PUT/PATCH to update, DELETE to remove.\n\nGood habits: plural nouns (/students/42), correct status codes (201 created, 404 not found, 422 bad input), and no verbs in URLs.\n\nCheck yourself: which status code fits "email already registered"?' },
-  { k: ['react', 'state', 'hook', 'usestate'], a: 'State is data a component owns that can change; when it changes, React re-renders. useState gives you the value and a setter.\n\nRule of thumb: keep state as low as possible, lift it up only when two siblings need it, and derive anything you can calculate instead of storing it.\n\nCheck yourself: should a filtered list be state, or derived from the full list and the filter?' },
-  { k: ['docker', 'container'], a: 'A container packages your app with its exact runtime and libraries, so it runs the same on your laptop and on the server. A Dockerfile is the recipe, an image is the built result, a container is a running image.\n\nStart with: FROM a slim base, COPY requirements first then code (better caching), and run as a non-root user.\n\nCheck yourself: why copy the dependency file before the source code?' },
-  { k: ['overfit', 'overfitting', 'model', 'ml', 'machine learning'], a: 'Overfitting means the model memorised the training data, including its noise, so it scores well in training and badly on new data.\n\nSpot it: big gap between training and validation scores. Fix it: more data, simpler model, regularisation, or cross-validation to choose settings honestly.\n\nCheck yourself: if training accuracy is 99% and validation is 71%, what is your first move?' },
-  { k: ['prompt', 'prompting', 'llm', 'chain', 'few-shot', 'few shot'], a: 'A strong prompt has six parts: a role, the context, the task, constraints, an output format and, when the format is tricky, one or two examples.\n\nTechniques that help most for studying:\n- Few-shot: show 1 to 3 examples of the answer you want.\n- Chain of thought: ask for reasoning in steps before the final answer.\n- Structured output: ask for JSON or a table with named fields.\n\nTry it in Prompt studio and watch the score change.' },
-  { k: ['interview', 'placement', 'hr', 'resume', 'cv'], a: 'For campus placements, prepare three layers:\n1. Fundamentals: DSA basics, DBMS, OS, networks, OOP.\n2. Your projects: for each, a 60-second story of problem, what you built, the hardest bug and the result with a number.\n3. HR: "tell me about yourself" in 90 seconds, one failure story, why this company.\n\nUse Resume lab to turn each project into one strong bullet.' },
-  { k: ['next', 'route', 'roadmap', 'what should', 'stuck', 'plan'], a: '__ROUTE__' },
-  { k: ['git', 'github', 'branch', 'merge'], a: 'Work on a branch per feature, commit small with clear messages ("add login form validation"), push, and open a pull request even on solo projects; it builds the habit recruiters look for.\n\nIf a merge conflicts: pull main into your branch, fix the marked lines, test, commit.\n\nCheck yourself: what is the difference between git fetch and git pull?' }
+  { k: ['overfit', 'overfitting', 'regularis', 'regulariz'], a: 'Overfitting means the model memorised the training data, noise included, so it scores high in training and low on new data.\n\nSpot it: a big gap between training and validation scores. Fix it: more data, a simpler model, regularisation, or cross-validation to pick settings honestly.\n\nCheck: training 99%, validation 71%. What is your first move?' },
+  { k: ['index', 'indexing', 'b-tree'], a: 'An index is a sorted lookup structure, usually a B-tree, that lets a WHERE or JOIN jump to matching rows instead of scanning the whole table.\n\nTrade-off: faster reads, slower writes, more storage. Index columns you filter or join on often.\n\nCheck: why would an index on a yes/no column rarely help?' },
+  { k: ['rest', 'api', 'endpoint', 'status code'], a: 'REST models everything as a resource with a URL and uses HTTP verbs for actions: GET reads, POST creates, PUT/PATCH updates, DELETE removes.\n\nUse plural nouns (/students/42) and honest status codes: 201 created, 404 not found, 422 invalid input.\n\nCheck: which status code fits "email already registered"?' },
+  { k: ['docker', 'container', 'image'], a: 'A container packages your app with its exact runtime and libraries so it runs the same everywhere. A Dockerfile is the recipe, an image is the built result, a container is a running image.\n\nTip: copy the dependency file before the source code so the install layer is cached.\n\nCheck: why does that ordering speed up rebuilds?' },
+  { k: ['kubernetes', 'k8s', 'pod'], a: 'Kubernetes runs containers across many machines. A Pod is one or more containers that share a network; a Deployment keeps the right number of Pods running; a Service gives them a stable address.\n\nCheck: what happens to a Deployment\'s Pods if one node dies?' },
+  { k: ['sql injection', 'injection', 'xss', 'owasp'], a: 'Injection happens when user input is treated as code. SQL injection is fixed with parameterised queries; XSS is fixed by encoding output before it reaches the page.\n\nNever build a query by joining strings with user input.\n\nCheck: why does input validation alone not stop XSS?' },
+  { k: ['hash', 'encrypt', 'encryption', 'crypto'], a: 'Encryption is reversible with a key; hashing is one-way. Store passwords as salted, slow hashes (bcrypt or Argon2), never encrypted.\n\nCheck: why should a password hash be slow on purpose?' },
+  { k: ['s3', 'lambda', 'serverless', 'aws', 'cloud'], a: 'Serverless means you deploy functions and the provider runs, scales and bills them per request and duration. It suits spiky, event-driven work; long-running or very steady workloads are often cheaper on containers or VMs.\n\nCheck: name one event that could trigger a function in an image-upload app.' },
+  { k: ['react', 'state', 'hook', 'useeffect', 'usestate'], a: 'State is data a component owns that can change; changing it re-renders the component. useEffect runs side effects such as fetching after render.\n\nKeep state as low as possible and derive what you can calculate.\n\nCheck: should a filtered list be state, or derived from the list and the filter?' },
+  { k: ['prompt', 'llm', 'few-shot', 'rag', 'retrieval'], a: 'A strong prompt has a role, context, one clear task, constraints, an output format and, when the format is tricky, an example.\n\nRAG retrieves relevant documents first and puts them in the prompt, so the model answers from facts it was given instead of memory.\n\nCheck: what should the prompt tell the model to do when the retrieved context is not enough?' },
+  { k: ['placement', 'interview', 'resume', 'hr'], a: 'Prepare three layers for placements:\n1. Fundamentals: DSA, DBMS, OS, networks, OOP.\n2. Your projects: a 60-second story each, with the hardest bug and a measurable result.\n3. HR: a 90-second introduction and one failure story.\n\nStart a mock interview here: type "mock interview".' }
 ];
+
+// Mock interview bank: [question, keywords a good answer mentions]
+SC.mock = {
+  aiml: [['Explain the bias-variance trade-off.', ['bias', 'variance', 'overfit', 'underfit', 'complex']], ['How would you handle an imbalanced dataset?', ['resampl', 'oversampl', 'undersampl', 'smote', 'weight', 'f1', 'recall', 'precision']], ['What is retrieval-augmented generation?', ['retriev', 'context', 'document', 'embedding', 'vector']]],
+  cloud: [['How would you make a web app highly available?', ['zone', 'load balancer', 'auto scal', 'replica', 'health']], ['When would you choose serverless over a VM?', ['event', 'spiky', 'scale', 'cost', 'manage']], ['How do you secure an S3 bucket?', ['private', 'policy', 'iam', 'encrypt', 'public access']]],
+  devops: [['Walk me through a CI/CD pipeline you would build.', ['build', 'test', 'lint', 'deploy', 'artifact', 'stage']], ['Difference between a container and a VM?', ['kernel', 'lightweight', 'hypervisor', 'isolation', 'image']], ['How would you roll back a bad deployment?', ['rollback', 'previous', 'version', 'blue', 'canary', 'feature flag']]],
+  cyber: [['How do you prevent SQL injection?', ['parameter', 'prepared', 'orm', 'validat', 'least privilege']], ['Walk me through the phases of incident response.', ['prepar', 'detect', 'contain', 'eradicat', 'recover', 'lesson']], ['Hashing vs encryption?', ['one-way', 'reversible', 'key', 'salt', 'password']]],
+  fullstack: [['What happens when you type a URL and press Enter?', ['dns', 'tcp', 'tls', 'request', 'render', 'html']], ['How does React decide what to re-render?', ['state', 'props', 'virtual dom', 'reconcil', 'diff']], ['How would you design an API for hostel allotment?', ['resource', 'post', 'get', 'status', 'auth', 'validat']]]
+};
+
+// Hiring partners and posts (fictional sample companies)
+SC.companies = ['Nimbus Cloudworks', 'Kavach Labs', 'Arcbyte Analytics', 'Pipeline Forge', 'Loomstack'];
+SC.seedPosts = [
+  { id: 'p1', company: 'Nimbus Cloudworks', title: 'Cloud Intern', type: 'Internship', spec: 'cloud', skills: ['AWS core services', 'Linux and networking'], min: 55, pay: 25000, openings: 10 },
+  { id: 'p2', company: 'Nimbus Cloudworks', title: 'Associate Cloud Engineer', type: 'Job', spec: 'cloud', skills: ['AWS core services', 'Cloud security', 'Serverless'], min: 65, pay: 800000, openings: 3 },
+  { id: 'p3', company: 'Kavach Labs', title: 'SOC Analyst Intern', type: 'Internship', spec: 'cyber', skills: ['SOC and response', 'Networking'], min: 50, pay: 20000, openings: 4 },
+  { id: 'p4', company: 'Arcbyte Analytics', title: 'ML Engineer', type: 'Job', spec: 'aiml', skills: ['Classical ML', 'Python', 'LLM apps'], min: 65, pay: 900000, openings: 2 },
+  { id: 'p5', company: 'Pipeline Forge', title: 'DevOps Engineer', type: 'Job', spec: 'devops', skills: ['Containers', 'Git and CI/CD', 'Kubernetes'], min: 60, pay: 750000, openings: 2 },
+  { id: 'p6', company: 'Loomstack', title: 'Full Stack Intern', type: 'Internship', spec: 'fullstack', skills: ['React', 'Node and APIs'], min: 50, pay: 18000, openings: 5 }
+];
+SC.faculty = ['Dr. Meera Iyer', 'Prof. Rahul Sen', 'Dr. Kavita Nair', 'Prof. Arjun Das'];
+SC.uniName = 'Shri Vidya Institute of Technology';
+SC.PRICE_PER_STUDENT = 1500;
+SC.FEE = 0.0433;
+SC.AGENCY = 0.0833;

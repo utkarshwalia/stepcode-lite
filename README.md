@@ -1,22 +1,53 @@
-# StepCode Lite
+# StepCode
 
-A prompt-engineering prototype of **StepCode**, a career-learning companion for engineering students. It turns a short skill check into a personal learning route, then uses carefully engineered prompts to help the student study, practise interviews and write a better resume.
+An AI-assisted employability platform that tracks what each CS/IT student can actually do, from day one of college to placement, and shows it to the student's university and to hiring companies. Students learn on it, universities see skills on it, and companies hire through it.
 
 **Live prototype:** https://claude.ai/artifact/9iksXMXj76ss9HhRoRVRD6
 
-This repository is a standalone prototype built for an academic Prompt Engineering submission. It is plain HTML, CSS and JavaScript with no build step, no backend and no API key, so anyone can open it.
+This repository is a working prototype of the whole platform for an academic Prompt Engineering submission. It is plain HTML, CSS and JavaScript with no build step, no backend and no API key, so anyone can open it. All people, colleges and companies in it are sample data.
+
+## The idea: one skill record
+
+Every student has one skill record: roadmap progress, StackPractice answers, faculty-verified projects, skill test and mock interviews. All three portals read and write that same record, so a student's work reaches a recruiter without being retyped into a resume.
+
+Try the full loop in the prototype:
+
+1. **Student portal:** submit a project as Ananya Rao.
+2. **University portal → Verify projects:** score it as faculty. Her readiness score rises and she gets a notification.
+3. **Company portal → AI Skill Match:** her new evidence changes how she ranks. Move a candidate to Hired and see the 4.33% fee.
 
 ## Features
 
-| Feature | What it does | Prompt-engineering idea it shows |
-| --- | --- | --- |
-| **My route** | A stepped route of 8 skill "stations" for the chosen track, each with a proof-of-work task. Tick stations off; the time estimate follows your hours per week. | Personalisation data that is later injected into prompts as context |
-| **Skill check** | 8 questions scored against 4 tracks (Frontend, Backend, Data and ML, DevOps). The best match becomes your route. | — |
-| **Prompt studio** | Pick a task (explain, quiz me, debug, project ideas, mock interview) and a technique (zero-shot, role + context, few-shot, chain of thought, structured JSON). It assembles the prompt and scores it against a six-part checklist. Save prompts to a library. | Prompt templates, techniques, prompt quality scoring |
-| **Mentor** | A chat mentor that answers about concepts, interviews and "what should I do next?". Every answer shows the exact prompt it was built from. | System prompt, retrieval-augmented context, grounding rules, user profile injection |
-| **Resume lab** | Checks a project bullet (action verb, stack, number, result, length) and drafts a stronger one-liner. | Constraint prompting, few-shot example, "do not invent facts" guardrail |
+### Student portal
+| Screen | What it does |
+| --- | --- |
+| Dashboard | Readiness score, skill record, next module, inbox (faculty nudges, verification results, company updates), matching roles |
+| My roadmap (StackMaps) | 6-module personal roadmap for the chosen specialisation. Tick lessons to complete a module. **Change goal with one prompt** ("I want to move to cybersecurity") and the roadmap is rebuilt while past work stays on record |
+| StackPractice | Questions matched to the roadmap; every answer updates the skill record |
+| Projects | Submit projects to the faculty mentor; see verified scores and feedback; resubmit when changes are requested |
+| ScholarAI | Doubt answering grounded in the student's record, **mock interviews** graded against a rubric, and roadmap rebuilding by prompt. Every reply shows the prompt it was built from |
+| Opportunities | Internships, jobs and Train-to-Hire programmes with a match % from the skill record; apply in one click |
+| Profile | The evidence profile faculty and recruiters see |
+| Retake skill test | Onboarding: interests → short AI skill test → three suggested specialisations → roadmap |
 
-Progress, quiz answers and the prompt library are kept in the browser's localStorage.
+### University portal (faculty and placement cell)
+| Screen | What it does |
+| --- | --- |
+| Overview | Students tracked, average readiness, placement-ready count, early alerts; readiness by specialisation and score spread; "Who are our best AI/ML students?" answered with evidence; billing at ₹1,500 per student per year |
+| Students | Live table of every student with filters, search and sort; open any student's evidence profile |
+| Verify projects | Faculty verification queue: score and feedback, or request changes |
+| Early alerts | Flags students inactive for 10+ days, readiness below 35, or projects needing changes; one-click nudge to the student |
+
+### Company portal
+| Screen | What it does |
+| --- | --- |
+| AI Skill Match | Ranked shortlist for each role from skill evidence; hiring funnel (Recommended → Applied → Shortlisted → Interview → Hired); cost of a hire at 4.33% vs an 8.33% agency rate |
+| Roles and hires | Post a role as a skill profile (specialisation, required skills, minimum readiness); see hires and fees |
+| Train-to-Hire | Enter your stack; ScholarAI builds a week-by-week pathway from StepCode modules ending in a sandbox task; launch it to students |
+
+## Prompt engineering in the platform
+
+ScholarAI runs offline in this prototype (retrieval over a small knowledge base and rubric-based grading), but each feature shows the exact prompt a production deployment would send to the model. See [`docs/PROMPTS.md`](docs/PROMPTS.md).
 
 ## Run it
 
@@ -26,19 +57,23 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8080
 ```
 
-Then visit http://localhost:8080.
+Data is kept in the browser's localStorage. Use **Reset demo** in the header to start over.
 
 ## Project layout
 
 ```
-index.html        page shell and the five views
-css/app.css       styles (light and dark)
-js/data.js        tracks, quiz, mentor knowledge base (sample content)
-js/prompts.js     prompt templates, techniques, prompt scorer, mentor and resume prompt builders
-js/app.js         routing, state and rendering
-docs/PROMPTS.md   the prompt designs explained
+index.html          shell: header, portal switch, profile dialog
+css/app.css         styles (light and dark)
+js/data.js          specialisations, StackMaps modules, StackPractice, skill test, ScholarAI knowledge base, sample companies
+js/store.js         the shared skill record: seed data, readiness score, alerts, AI Skill Match, pipeline
+js/scholar.js       ScholarAI prompts and offline engine (doubts, mock interviews, roadmap rebuild, Train-to-Hire)
+js/student.js       student portal
+js/university.js    university portal
+js/company.js       company portal
+js/app.js           home page, routing, events
+docs/PROMPTS.md     prompt designs explained
 ```
 
-## About the mentor
+## Readiness score
 
-The prototype runs offline: the mentor retrieves the best-matching entry from a small knowledge base and shows the prompt that a production version would send to an LLM together with that retrieved context. Swapping in a real model means sending `prompt` from `SC.mentor()` to the model's API and displaying its reply.
+Readiness = 0.30 × roadmap progress + 0.25 × StackPractice score + 0.30 × verified-project score + 0.15 × skill test. It is labelled "in testing" in the product.
